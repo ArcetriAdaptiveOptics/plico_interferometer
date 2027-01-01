@@ -60,7 +60,8 @@ class InterferometerWCFClient(AbstractInterferometerClient):
         return masked_ima
 
     def _fromDataArrayToMaskedArray(self, width, height, data_array):
-        data = np.reshape(data_array, (width, height))
+        # Match the row and column order used by set_detector_mask.
+        data = np.reshape(data_array, (height, width))
         idx, idy = np.where(np.isnan(data))
         mask = np.zeros((data.shape[0], data.shape[1]))
         mask[idx, idy] = 1
